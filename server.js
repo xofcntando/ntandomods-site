@@ -5,8 +5,8 @@ const zlib = require("zlib");
 const path = require("path");
 
 const PORT = process.env.PORT || 3000;
-const API_BASE = (process.env.API_BASE || "https://ladybug-api-e8q8.onrender.com").replace(/\/+$/, "");
-const CLOUD_URL = process.env.CLOUD_URL || "https://ladybugcloud.xubi.org/";
+const API_BASE = (process.env.API_BASE || "https://ladybug-api-3omo.onrender.com").replace(/\/+$/, "");
+const CLOUD_URL = process.env.CLOUD_URL || "https://ladybug-cloud-q8w8.onrender.com/";
 const RESEND_API_KEY = process.env.RESEND_API_KEY || "";
 const CONTACT_TO = process.env.CONTACT_TO || "";
 const CONTACT_FROM = process.env.CONTACT_FROM || "Ntandomods <onboarding@resend.dev>";
@@ -159,6 +159,56 @@ function changelog() {
   return data;
 }
 
+// ---- endpoint catalogue (config/endpoints.json, built by scripts/build-endpoints.js) ----
+let epCache = { at: 0, data: null };
+function endpoints() {
+  if (Date.now() - epCache.at < 300e3 && epCache.data) return epCache.data;
+  let data = { endpoints: [], categories: [], counts: { endpoints: 0, categories: 0 } };
+  try { data = JSON.parse(fs.readFileSync(path.join(__dirname, "config", "endpoints.json"), "utf8")); } catch {}
+  epCache = { at: Date.now(), data };
+  return data;
+}
+
+// ---- cloud panel health (cached 60s) ----
+let cloudCache = { at: 0, data: { ok: false } };
+async function cloudStatus() {
+  if (Date.now() - cloudCache.at < 60e3) return cloudCache.data;
+  try {
+    const r = await fetch(new URL("/healthz", CLOUD_URL).toString(), { signal: AbortSignal.timeout(10000) });
+    const j = r.ok ? await r.json().catch(() => ({})) : {};
+    cloudCache = { at: Date.now(), data: { ok: r.ok, node: j.node || null, botsRunning: j.botsRunning ?? null, botsTotal: j.botsTotal ?? null } };
+  } catch {
+    cloudCache = { at: Date.now(), data: { ok: false } };
+  }
+  return cloudCache.data;
+}
+
+// ---- changelog RSS ----
+function rss() {
+  const site = "https://ntandomods-web.onrender.com";
+  const entries = (changelog().entries || []).map((e) => {
+    const d = new Date(e.date || Date.now());
+    const items = (e.items || []).map((i) => `<li>${esc(i)}</li>`).join("");
+    const desc = `<p><b>${esc(e.tag || "Update")}</b></p><ul>${items}</ul>`;
+    return `    <item>
+      <title>${esc(e.title || "Update")}</title>
+      <link>${site}/#changelog</link>
+      <guid isPermaLink="false">${esc(e.date || "")}-${esc(e.title || "")}</guid>
+      <pubDate>${isNaN(d) ? new Date().toUTCString() : d.toUTCString()}</pubDate>
+      <description>${esc(desc)}</description>
+    </item>`;
+  }).join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>Ntandomods changelog</title>
+  <link>${site}/</link>
+  <description>What shipped on the Ntandomods platform.</description>
+  <language>en</language>
+  <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+${entries}
+</channel></rss>`;
+}
+
 // ---- static files ----
 const pageCache = new Map();
 function render(file) {
@@ -196,6 +246,9 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === "/healthz") return json(res, 200, { ok: true });
     if (url.pathname === "/api/config") return json(res, 200, { contact: contactEnabled, apiBase: API_BASE, cloudUrl: CLOUD_URL });
     if (url.pathname === "/api/changelog") return json(res, 200, changelog());
+    if (url.pathname === "/changelog.xml") return send(res, 200, rss(), { "Content-Type": "application/rss+xml; charset=utf-8", "Cache-Control": "public, max-age=600" });
+    if (url.pathname === "/api/endpoints") return json(res, 200, endpoints());
+    if (url.pathname === "/api/cloud-status") return json(res, 200, await cloudStatus());
     if (url.pathname === "/api/card") return json(res, 200, cardData());
     if (url.pathname === "/card.vcf" || url.pathname === "/ntandomods.vcf") return send(res, 200, vcard(), { "Content-Type": "text/vcard; charset=utf-8", "Content-Disposition": 'attachment; filename="ntandomods.vcf"', "Cache-Control": "no-cache" });
     if (url.pathname === "/api/status") { const st = await apiStatus(); return json(res, 200, { api: st.up, latencyMs: st.ms, checked: new Date(st.at).toISOString() }); }

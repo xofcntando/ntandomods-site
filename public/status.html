@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status — Ntandomods</title>
+<meta name="description" content="Live health and latency for the Ladybug API and Ladybug Cloud, measured from the Ntandomods web server.">
+<link rel="canonical" href="https://ntandomods-web.onrender.com/status">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0b0f19">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Status — Ntandomods">
+<meta property="og:description" content="Live health and latency for the Ladybug API and Ladybug Cloud.">
+<link rel="stylesheet" href="/styles.css?v=9">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Ntandomods INC home"><img src="/ntandomods-logo.svg" alt="Ntandomods INC"></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/#apis">Ladybug API</a>
+      <a href="/docs">Docs</a>
+      <a href="/status" aria-current="page">Status</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#contact">Contact</a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch theme" title="Switch light or dark theme">
+        <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></g></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" fill="currentColor"/></svg>
+      </button>
+      <a class="btn solid sm" href="/#freekey">Get a free key</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap statuspage">
+  <div class="docs-head">
+    <p class="eyebrow">Live</p>
+    <h1>Service status</h1>
+    <p class="lede">Measured from this web server every 15 seconds, not from your browser — so it reflects what the API actually does for real callers.</p>
+  </div>
+
+  <div class="stat-cards">
+    <div class="stat-card" id="cardApi">
+      <div class="sc-top"><span class="dot" id="dotApi"></span><h3>Ladybug API</h3></div>
+      <p class="sc-state" id="stateApi">Checking…</p>
+      <p class="sc-meta" id="metaApi"></p>
+    </div>
+    <div class="stat-card" id="cardCloud">
+      <div class="sc-top"><span class="dot" id="dotCloud"></span><h3>Ladybug Cloud</h3></div>
+      <p class="sc-state" id="stateCloud">Checking…</p>
+      <p class="sc-meta" id="metaCloud"></p>
+    </div>
+    <div class="stat-card">
+      <div class="sc-top"><span class="dot up"></span><h3>Uptime (this session)</h3></div>
+      <p class="sc-state" id="stateUptime">—</p>
+      <p class="sc-meta" id="metaUptime">Samples recorded while this page is open</p>
+    </div>
+  </div>
+
+  <section class="spark-wrap">
+    <div class="spark-head">
+      <h2>API latency</h2>
+      <span class="spark-legend" id="sparkLegend">waiting for samples…</span>
+    </div>
+    <canvas id="spark" width="900" height="180" role="img" aria-label="API latency over recent checks"></canvas>
+    <div class="spark-foot">
+      <span>older</span><span id="sparkRange"></span><span>now</span>
+    </div>
+  </section>
+
+  <section class="checks">
+    <h2>Recent checks</h2>
+    <table class="checks-table">
+      <thead><tr><th>Time</th><th>API</th><th>Latency</th><th>Cloud</th></tr></thead>
+      <tbody id="checksBody"><tr><td colspan="4" class="checks-empty">Collecting…</td></tr></tbody>
+    </table>
+  </section>
+
+  <p class="docs-note">Machine-readable: <a href="/api/status">/api/status</a> returns <code>{ api, latencyMs, checked }</code>. Free instances sleep when idle, so the first request after a quiet period can take 30–50 seconds to wake.</p>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="fcol"><h4>Ntandomods</h4><p>APIs, bots and cloud hosting built in Zimbabwe, used everywhere.</p></div>
+    <div class="fcol"><h4>Product</h4><a href="/#apis">API</a><a href="/docs">Docs</a><a href="/status" aria-current="page">Status</a><a href="/#pricing">Pricing</a></div>
+    <div class="fcol"><h4>Company</h4><a href="/#about">About</a><a href="/#changelog">Changelog</a><a href="/card">Contact card</a><a href="/#contact">Contact</a></div>
+  </div>
+  <div class="wrap legal">&copy; <span id="yr"></span> Ntandomods INC. All rights reserved.</div>
+</footer>
+
+<a class="totop" id="toTop" href="#" aria-label="Back to top" hidden>
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
+</a>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var MAX = 60;
+  var samples = [];   // { t, api, ms, cloud }
+  var timer = null;
+
+  try {
+    var saved = localStorage.getItem("ntm_theme");
+    if (saved) document.documentElement.setAttribute("data-theme", saved);
+    else if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.setAttribute("data-theme", "dark");
+  } catch (e) {}
+  $("#themeBtn").addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("ntm_theme", next); } catch (e) {}
+  });
+  $("#yr").textContent = new Date().getFullYear();
+
+  var menuBtn = $("#menuBtn"), nav = $("#nav");
+  menuBtn.addEventListener("click", function () {
+    var open = nav.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(open));
+  });
+
+  var prog = $("#progress"), toTop = $("#toTop");
+  addEventListener("scroll", function () {
+    var h = document.documentElement;
+    prog.style.transform = "scaleX(" + (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + ")";
+    toTop.hidden = h.scrollTop < 600;
+  }, { passive: true });
+
+  function setCard(dot, state, meta, ok, text) {
+    dot.className = "dot " + (ok === null ? "" : ok ? "up" : "down");
+    state.textContent = text;
+  }
+
+  function fmt(ms) { return ms == null ? "—" : ms + " ms"; }
+
+  function draw() {
+    var cv = $("#spark");
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var w = cv.clientWidth || 900, h = 180;
+    if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    var ctx = cv.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    var data = samples.filter(function (s) { return s.ms != null; });
+    if (data.length < 2) {
+      ctx.fillStyle = "rgba(120,130,150,.35)";
+      ctx.font = "13px system-ui, sans-serif";
+      ctx.fillText("Not enough samples yet — this fills in as checks run.", 12, h / 2);
+      return;
+    }
+
+    var pad = 26, top = 14, bot = h - 26;
+    var max = Math.max.apply(null, data.map(function (s) { return s.ms; }));
+    max = Math.max(max, 100);
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    var line = dark ? "#7cc4ff" : "#1f6feb";
+    var fill = dark ? "rgba(124,196,255,.18)" : "rgba(31,111,235,.14)";
+    var grid = dark ? "rgba(255,255,255,.08)" : "rgba(0,0,0,.07)";
+
+    // horizontal grid + labels
+    ctx.strokeStyle = grid; ctx.lineWidth = 1;
+    ctx.fillStyle = dark ? "rgba(255,255,255,.45)" : "rgba(0,0,0,.45)";
+    ctx.font = "11px system-ui, sans-serif";
+    for (var g = 0; g <= 2; g++) {
+      var y = top + (bot - top) * (g / 2);
+      ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(w - 6, y); ctx.stroke();
+      ctx.fillText(Math.round(max * (1 - g / 2)) + " ms", 2, y + 3);
+    }
+
+    var x = function (i) { return pad + (w - pad - 8) * (i / (data.length - 1)); };
+    var y = function (ms) { return bot - (bot - top) * (ms / max); };
+
+    // area
+    ctx.beginPath();
+    ctx.moveTo(x(0), bot);
+    data.forEach(function (s, i) { ctx.lineTo(x(i), y(s.ms)); });
+    ctx.lineTo(x(data.length - 1), bot);
+    ctx.closePath();
+    ctx.fillStyle = fill; ctx.fill();
+
+    // line
+    ctx.beginPath();
+    data.forEach(function (s, i) { i ? ctx.lineTo(x(i), y(s.ms)) : ctx.moveTo(x(i), y(s.ms)); });
+    ctx.strokeStyle = line; ctx.lineWidth = 2; ctx.lineJoin = "round"; ctx.stroke();
+
+    // mark failures in red
+    data.forEach(function (s, i) {
+      if (s.api) return;
+      ctx.beginPath();
+      ctx.arc(x(i), y(s.ms), 3.5, 0, Math.PI * 2);
+      ctx.fillStyle = "#e5484d"; ctx.fill();
+    });
+
+    // last point
+    var last = data[data.length - 1];
+    ctx.beginPath(); ctx.arc(x(data.length - 1), y(last.ms), 4, 0, Math.PI * 2);
+    ctx.fillStyle = line; ctx.fill();
+    ctx.strokeStyle = dark ? "#0b0f19" : "#fff"; ctx.lineWidth = 2; ctx.stroke();
+  }
+
+  function renderTable() {
+    var body = $("#checksBody");
+    var rows = samples.slice(-12).reverse();
+    if (!rows.length) return;
+    body.innerHTML = rows.map(function (s) {
+      var t = new Date(s.t);
+      return "<tr><td>" + t.toLocaleTimeString() + "</td>" +
+        '<td><span class="pill ' + (s.api ? "ok" : "bad") + '">' + (s.api ? "up" : "down") + "</span></td>" +
+        "<td>" + fmt(s.ms) + "</td>" +
+        '<td><span class="pill ' + (s.cloud == null ? "" : s.cloud ? "ok" : "bad") + '">' +
+        (s.cloud == null ? "—" : s.cloud ? "up" : "down") + "</span></td></tr>";
+    }).join("");
+  }
+
+  function renderUptime() {
+    var total = samples.length;
+    var up = samples.filter(function (s) { return s.api; }).length;
+    var pct = total ? Math.round((up / total) * 1000) / 10 : null;
+    $("#stateUptime").textContent = pct == null ? "—" : pct + "%";
+    $("#metaUptime").textContent = total + " sample" + (total === 1 ? "" : "s") + " recorded";
+  }
+
+  function tick() {
+    fetch("/api/status", { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var s = { t: Date.now(), api: !!d.api, ms: d.latencyMs, cloud: null };
+        setCard($("#dotApi"), $("#stateApi"), $("#metaApi"), s.api,
+          s.api ? "Operational" : "Not responding");
+        $("#metaApi").textContent = s.api
+          ? "Responded in " + fmt(s.ms) + " · checked " + new Date(s.t).toLocaleTimeString()
+          : "Last check failed · " + new Date(s.t).toLocaleTimeString();
+        samples.push(s);
+        if (samples.length > MAX) samples.shift();
+        draw(); renderTable(); renderUptime();
+        var okMs = samples.filter(function (x) { return x.ms != null; }).map(function (x) { return x.ms; });
+        if (okMs.length) {
+          var avg = Math.round(okMs.reduce(function (a, b) { return a + b; }, 0) / okMs.length);
+          $("#sparkLegend").textContent = "avg " + avg + " ms · " + okMs.length + (okMs.length === 1 ? " sample" : " samples");
+          $("#sparkRange").textContent = "last " + okMs.length + (okMs.length === 1 ? " check" : " checks");
+        }
+      })
+      .catch(function () {
+        samples.push({ t: Date.now(), api: false, ms: null, cloud: null });
+        if (samples.length > MAX) samples.shift();
+        setCard($("#dotApi"), $("#stateApi"), $("#metaApi"), false, "Unreachable from this server");
+        draw(); renderTable(); renderUptime();
+      });
+
+    // Cloud panel is checked less often — it is a heavier endpoint.
+    if (!tick.n || Date.now() - tick.n > 60e3) {
+      tick.n = Date.now();
+      fetch("/api/cloud-status", { cache: "no-store" })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          setCard($("#dotCloud"), $("#stateCloud"), $("#metaCloud"), !!d.ok,
+            d.ok ? "Operational" : "Not responding");
+          $("#metaCloud").textContent = d.ok
+            ? "Node " + (d.node || "?") + " · " + (d.botsRunning != null ? d.botsRunning + " bots running" : "healthy")
+            : "Last check failed";
+          if (samples.length) samples[samples.length - 1].cloud = !!d.ok;
+          renderTable();
+        })
+        .catch(function () {
+          setCard($("#dotCloud"), $("#stateCloud"), $("#metaCloud"), false, "Unreachable");
+        });
+    }
+  }
+
+  addEventListener("resize", draw);
+  tick();
+  timer = setInterval(tick, 15000);
+  addEventListener("beforeunload", function () { clearInterval(timer); });
+})();
+</script>
+</body>
+</html>

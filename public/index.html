@@ -25,7 +25,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Ntandomods INC","url":"https://ntandomods.mywire.org/","logo":"https://ntandomods.mywire.org/icon-512.png","description":"Ntandomods INC runs Ladybug API and Ladybug Cloud and builds custom modifications.","sameAs":["{{API_BASE}}/","{{CLOUD_URL}}"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=5">
+<link rel="stylesheet" href="/styles.css?v=9">
 </head>
 <body>
 <div class="progress" id="progress" aria-hidden="true"></div>
@@ -36,12 +36,20 @@
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#about">About</a>
       <a href="#apis">Ladybug API</a>
+      <a href="/docs">Docs</a>
+      <a href="/status">Status</a>
       <a href="#cloud">Ladybug Cloud</a>
       <a href="#pricing">Pricing</a>
-      <a href="#mods">Modifications</a>
-      <a href="#join">Join</a>
-      <a href="#domains">Domains</a>
-      <a href="#changelog">Changelog</a>
+      <details class="more" id="moreNav">
+        <summary>More<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="more-menu">
+          <a href="#mods">Modifications</a>
+          <a href="#join">Join the team</a>
+          <a href="#domains">Domains & DNS</a>
+          <a href="#changelog">Changelog</a>
+          <a href="/changelog.xml">Changelog RSS</a>
+        </div>
+      </details>
       <a href="#contact">Contact</a>
       <button class="icon-btn" id="paletteBtn" type="button" aria-label="Search this site" title="Search (Ctrl K)">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -84,7 +92,19 @@
       <pre class="req" id="req" tabindex="0"></pre>
       <pre class="res" id="res" aria-live="polite"><span class="h">Press Send to make a live call.</span></pre>
       <img id="qrimg" alt="Generated QR code" hidden>
-      <div class="console-foot"><span id="quota">Live call. Uses a free test key, 50 requests.</span><button class="send" id="send" type="button">Send request</button></div>
+      <div class="console-foot">
+        <span id="quota">Live call. Uses a free test key, 50 requests.</span>
+        <span class="console-tools">
+          <button class="mini-btn" id="curlBtn" type="button" title="Copy this request as a cURL command">Copy cURL</button>
+          <button class="mini-btn" id="histBtn" type="button" aria-expanded="false" aria-controls="hist">History <span id="histCount">0</span></button>
+          <button class="send" id="send" type="button">Send request</button>
+        </span>
+      </div>
+      <div class="hist" id="hist" hidden>
+        <div class="hist-head"><span>Recent calls on this device</span><button class="mini-btn" id="histClear" type="button">Clear</button></div>
+        <ul class="hist-list" id="histList"></ul>
+      </div>
+      <p class="console-meta" id="consoleMeta" hidden></p>
     </div>
   </div>
 </section>
@@ -143,6 +163,30 @@
         <pre class="snip-code" id="snipCode" tabindex="0"></pre>
         <p class="snip-note">Replace <code>YOUR_KEY</code> with a key from the pricing page. The live panel above already has a free test key.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="freekey" id="freekey">
+  <div class="wrap fk-in">
+    <div class="fk-copy">
+      <p class="eyebrow">Try it now</p>
+      <h2>Get a free API key in one click</h2>
+      <p class="lead">No sign-up, no card. The button below calls the real <code>/v1/pricing/free-key</code> endpoint and hands you a working key with 50 requests. It is stored in this browser only — we never see it.</p>
+      <ul class="fk-list">
+        <li>50 requests, all 228 endpoints</li>
+        <li>Works instantly with the playground above</li>
+        <li>Upgrade to a paid key whenever you outgrow it</li>
+      </ul>
+    </div>
+    <div class="fk-card">
+      <div class="fk-state" id="fkState">
+        <p class="fk-h">No key yet</p>
+        <p class="fk-p">Press the button to generate one.</p>
+      </div>
+      <button class="btn solid" id="fkBtn" type="button">Generate my free key</button>
+      <p class="fk-note" id="fkNote" role="status"></p>
+      <p class="fk-alt">Already have a key? <a href="{{API_BASE}}/pricing">Manage it on the pricing page</a>.</p>
     </div>
   </div>
 </section>
@@ -371,7 +415,7 @@
       <p>APIs to build with. Mods to make it yours.</p>
       <p class="status" id="status" hidden><i></i><span></span></p>
     </div>
-    <div class="fcol"><h4>Products</h4><a href="#join">Join as a developer</a><a href="#domains">DNS and domains</a><a href="{{API_BASE}}/">Ladybug API</a><a href="{{API_BASE}}/docs">API docs</a><a href="{{CLOUD_URL}}">Ladybug Cloud</a><a href="#mods">Modifications</a></div>
+    <div class="fcol"><h4>Products</h4><a href="/docs">API reference</a><a href="/status">Service status</a><a href="{{API_BASE}}/">Ladybug API</a><a href="{{CLOUD_URL}}">Ladybug Cloud</a><a href="#domains">DNS and domains</a><a href="#mods">Modifications</a></div>
     <div class="fcol"><h4>Company</h4><a href="#about">About</a><a href="/card">Business card</a><a href="/brand">Brand kit</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
     <div class="fcol"><h4>Share</h4><button class="linkbtn" id="copyLink" type="button">Copy site link</button><a href="/card.vcf">Save contact</a><a href="/brand/og-image.png">Social preview image</a></div>
   </div>
@@ -397,6 +441,25 @@
 <a class="wafloat" id="waFloat" hidden aria-label="Message us on WhatsApp">
   <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.5-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 2 .8 2.4.7 2.9.6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1 .1-1.1l-.4-.2Z"/></svg>
 </a>
+
+<div class="keys" id="keys" hidden>
+  <div class="keys-box" role="dialog" aria-modal="true" aria-labelledby="keysTitle">
+    <div class="keys-head">
+      <h3 id="keysTitle">Keyboard shortcuts</h3>
+      <button class="mini-btn" id="keysClose" type="button" aria-label="Close">Close</button>
+    </div>
+    <dl class="keys-list">
+      <div><dt><kbd>Ctrl</kbd><kbd>K</kbd></dt><dd>Open the site search</dd></div>
+      <div><dt><kbd>/</kbd></dt><dd>Search the API reference</dd></div>
+      <div><dt><kbd>?</kbd></dt><dd>Show this list</dd></div>
+      <div><dt><kbd>T</kbd></dt><dd>Switch light or dark theme</dd></div>
+      <div><dt><kbd>G</kbd> then <kbd>D</kbd></dt><dd>Go to the docs</dd></div>
+      <div><dt><kbd>G</kbd> then <kbd>S</kbd></dt><dd>Go to the status page</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Close any overlay</dd></div>
+    </dl>
+    <p class="keys-note">Shortcuts are ignored while you are typing in a field.</p>
+  </div>
+</div>
 
 <script>
 const API="/api/ladybug";
@@ -440,8 +503,52 @@ async function getKey(){
   if(!k)throw new Error("Could not get a test key");
   localStorage.setItem("ntm_key",k);return k;
 }
+// ---- request history (last 8 calls, this device only) ----
+const HIST_KEY="ntm_hist";
+function histLoad(){try{return JSON.parse(localStorage.getItem(HIST_KEY)||"[]")}catch(e){return[]}}
+function histSave(h){try{localStorage.setItem(HIST_KEY,JSON.stringify(h.slice(0,8)))}catch(e){}}
+function histRender(){
+  const h=histLoad(),list=$("histList"),btn=$("histCount");
+  btn.textContent=h.length;
+  if(!h.length){list.innerHTML='<li class="hist-empty">No calls yet. Press Send to make one.</li>';return}
+  list.innerHTML=h.map((x,i)=>{
+    const t=new Date(x.at);
+    return `<li><button type="button" data-h="${i}"><span class="m ${x.method==="POST"?"p":""}">${x.method}</span>`+
+      `<code>${esc(x.path)}</code><span class="hist-meta">${x.status} &middot; ${x.ms} ms &middot; ${t.toLocaleTimeString()}</span></button></li>`;
+  }).join("");
+  list.querySelectorAll("[data-h]").forEach(b=>b.addEventListener("click",()=>{
+    const x=histLoad()[+b.dataset.h];if(!x)return;
+    if(EP[x.ep]){cur=x.ep;document.querySelectorAll(".tabs button").forEach(t=>t.setAttribute("aria-selected",t.dataset.ep===cur));build()}
+    $("hist").hidden=true;$("histBtn").setAttribute("aria-expanded","false");
+    res.innerHTML=colour(JSON.stringify(x.body,null,2));
+    $("consoleMeta").hidden=false;$("consoleMeta").textContent=`Replayed from history — ${x.status} in ${x.ms} ms at ${new Date(x.at).toLocaleTimeString()}`;
+  }));
+}
+function histAdd(entry){const h=histLoad();h.unshift(entry);histSave(h);histRender()}
+$("histBtn").addEventListener("click",()=>{
+  const open=$("hist").hidden;$("hist").hidden=!open;$("histBtn").setAttribute("aria-expanded",String(open));
+  if(open)histRender();
+});
+$("histClear").addEventListener("click",()=>{histSave([]);histRender()});
+
+// ---- copy the current request as a runnable cURL ----
+function curlText(){
+  const e=EP[cur],m=e.method||"GET";
+  const full=url().replace(API,"{{API_BASE}}");
+  let out=`curl "${full}" \\\n  -H "X-API-Key: $LADYBUG_KEY"`;
+  if(e.body)out+=` \\\n  -H "Content-Type: application/json" \\\n  -d '${JSON.stringify(e.body(vals()))}'`;
+  return out;
+}
+$("curlBtn").addEventListener("click",async()=>{
+  const b=$("curlBtn"),txt=curlText();
+  try{await navigator.clipboard.writeText(txt);b.textContent="Copied";}
+  catch(e){b.textContent="Press Ctrl+C"}
+  setTimeout(()=>b.textContent="Copy cURL",1500);
+});
+
 send.addEventListener("click",async()=>{
   send.disabled=true;qrimg.hidden=true;res.innerHTML='<span class="h">Calling the API...</span>';
+  $("consoleMeta").hidden=true;
   const t0=performance.now();
   try{
     const key=await getKey();
@@ -452,18 +559,54 @@ send.addEventListener("click",async()=>{
     const left=r.headers.get("X-RateLimit-Remaining");
     quota.textContent=left?`Live call. ${left} free test requests left.`:"Live call.";
     const head=`${r.status} ${r.ok?"OK":"Error"}  &middot;  ${ms} ms\n\n`;
+    let size=0,parsed=null;
     if(EP[cur].img&&r.ok){
-      const blob=await r.blob();qrimg.src=URL.createObjectURL(blob);qrimg.hidden=false;
-      res.innerHTML=head+`<span class="h">image/png, ${blob.size} bytes</span>`;
+      const blob=await r.blob();size=blob.size;qrimg.src=URL.createObjectURL(blob);qrimg.hidden=false;
+      res.innerHTML=head+`<span class="h">image/png, ${size} bytes</span>`;
     }else{
-      const text=await r.text();let out;
-      try{out=colour(JSON.stringify(JSON.parse(text),null,2))}catch(e){out=esc(text)}
-      res.innerHTML=head+out;
+      const text=await r.text();size=new Blob([text]).size;
+      try{parsed=JSON.parse(text);res.innerHTML=head+colour(JSON.stringify(parsed,null,2))}
+      catch(e){res.innerHTML=head+esc(text)}
     }
+    $("consoleMeta").hidden=false;
+    $("consoleMeta").textContent=`${r.status} in ${ms} ms · ${size.toLocaleString()} bytes · key ${key.slice(0,12)}…`;
+    histAdd({ep:cur,method:EP[cur].method||"GET",path:EP[cur].path,status:r.status,ms,at:Date.now(),body:parsed});
   }catch(err){res.innerHTML=`<span class="n">Request failed.</span> ${esc(err.message)}. Check your connection and press Send again.`}
   send.disabled=false;
 });
-build();
+build();histRender();
+
+// ---- free key claim ----
+function fkShow(key,quotaLeft){
+  const box=$("fkState");
+  box.innerHTML=`<p class="fk-h">Your key is ready</p>`+
+    `<div class="fk-key"><code id="fkVal">${esc(key)}</code><button class="mini-btn" id="fkCopy" type="button">Copy</button></div>`+
+    `<p class="fk-p">${quotaLeft!=null?quotaLeft+" requests available.":"Stored in this browser."}</p>`;
+  $("fkCopy").addEventListener("click",async()=>{
+    const b=$("fkCopy");
+    try{await navigator.clipboard.writeText(key);b.textContent="Copied"}catch(e){b.textContent="Press Ctrl+C"}
+    setTimeout(()=>b.textContent="Copy",1500);
+  });
+  $("fkBtn").textContent="Use a different key";
+  $("fkNote").textContent="Saved locally. The playground above will use it automatically.";
+}
+const existingKey=(()=>{try{return localStorage.getItem("ntm_key")}catch(e){return null}})();
+if(existingKey)fkShow(existingKey,null);
+$("fkBtn").addEventListener("click",async()=>{
+  const b=$("fkBtn");b.disabled=true;b.textContent="Generating…";$("fkNote").textContent="";
+  try{
+    const r=await fetch(API+"/v1/pricing/free-key",{method:"POST"});
+    const j=await r.json();
+    const key=j.key||j.api_key;
+    if(!r.ok||!key)throw new Error(j.error||j.detail||"The API did not return a key");
+    try{localStorage.setItem("ntm_key",key)}catch(e){}
+    fkShow(key,j.quota!=null?j.quota:null);
+  }catch(err){
+    $("fkNote").textContent="Could not generate a key: "+err.message+". Try again in a moment.";
+    b.textContent="Generate my free key";
+  }
+  b.disabled=false;
+});
 // Contact form is shown only when the server has email delivery configured
 fetch("/api/config").then(r=>r.json()).then(c=>{if(c.contact){$("form").hidden=false;$("paths").hidden=true}}).catch(()=>{});
 $("form").addEventListener("submit",async e=>{
@@ -585,6 +728,9 @@ fetch("/api/card").then(r=>r.json()).then(c=>{
     });
     Object.keys(EP).forEach(k=>idx.push({t:EP[k].path,k:"API endpoint",href:"#apis"}));
     idx.push({t:"Get an API key",k:"Action",href:"{{API_BASE}}/pricing"});
+    idx.push({t:"Get a free key in one click",k:"Action",href:"#freekey"});
+    idx.push({t:"API reference (228 endpoints)",k:"Page",href:"/docs"});
+    idx.push({t:"Service status and uptime",k:"Page",href:"/status"});
     idx.push({t:"Start a bot trial",k:"Action",href:"{{CLOUD_URL}}"});
   }
   function paint(){
@@ -617,7 +763,41 @@ fetch("/api/card").then(r=>r.json()).then(c=>{
   });
 })();
 
-/* ---------- theme toggle ---------- */
+/* ---------- keyboard shortcuts overlay ---------- */
+(()=>{
+  const box=document.getElementById("keys");if(!box)return;
+  const closeBtn=document.getElementById("keysClose");
+  let gPending=false,gTimer=null;
+  function open(){box.hidden=false;document.body.style.overflow="hidden";closeBtn.focus()}
+  function close(){box.hidden=true;document.body.style.overflow=""}
+  closeBtn.addEventListener("click",close);
+  box.addEventListener("click",e=>{if(e.target===box)close()});
+  const typing=e=>{
+    const t=e.target;
+    return t && (t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT"||t.isContentEditable);
+  };
+  addEventListener("keydown",e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.key==="Escape"&&!box.hidden){close();return}
+    if(typing(e))return;
+    if(e.key==="?"){e.preventDefault();box.hidden?open():close();return}
+    if(e.key.toLowerCase()==="t"&&!gPending){
+      const b=document.getElementById("themeBtn");if(b){b.click()}
+      return;
+    }
+    if(e.key.toLowerCase()==="g"){
+      gPending=true;clearTimeout(gTimer);
+      gTimer=setTimeout(()=>{gPending=false},900);
+      return;
+    }
+    if(gPending){
+      const k=e.key.toLowerCase();
+      if(k==="d"){e.preventDefault();location.href="/docs"}
+      else if(k==="s"){e.preventDefault();location.href="/status"}
+      gPending=false;clearTimeout(gTimer);
+    }
+  });
+})();
 (()=>{
   const btn=document.getElementById("themeBtn");if(!btn)return;
   const sys=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";

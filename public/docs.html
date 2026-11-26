@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Reference — Ntandomods</title>
+<meta name="description" content="Full reference for the Ladybug API: 228 endpoints across 28 categories, with parameters, live search and copy-ready examples.">
+<link rel="canonical" href="https://ntandomods-web.onrender.com/docs">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0b0f19">
+<meta property="og:type" content="website">
+<meta property="og:title" content="API Reference — Ntandomods">
+<meta property="og:description" content="228 endpoints across 28 categories. Search, filter and copy ready-to-run examples.">
+<link rel="stylesheet" href="/styles.css?v=9">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Ntandomods INC home"><img src="/ntandomods-logo.svg" alt="Ntandomods INC"></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/#apis">Ladybug API</a>
+      <a href="/docs" aria-current="page">Docs</a>
+      <a href="/status">Status</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#contact">Contact</a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch theme" title="Switch light or dark theme">
+        <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></g></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" fill="currentColor"/></svg>
+      </button>
+      <a class="btn solid sm" href="/#freekey">Get a free key</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap docs">
+  <div class="docs-head">
+    <p class="eyebrow">Reference</p>
+    <h1>The Ladybug API, end to end</h1>
+    <p class="lede" id="docsLede">Loading the catalogue…</p>
+    <div class="docs-stats" id="docsStats" hidden></div>
+  </div>
+
+  <div class="docs-bar">
+    <div class="docs-search">
+      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10.5 3a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15Zm6 12.5L21 21"/></svg>
+      <input type="search" id="docsQ" placeholder="Search 228 endpoints — try “transcript”, “qr”, “anime”" aria-label="Search endpoints" autocomplete="off" spellcheck="false">
+      <kbd class="kbd-hint">/</kbd>
+    </div>
+    <select id="docsCat" aria-label="Filter by category"><option value="">All categories</option></select>
+    <div class="docs-methods" role="group" aria-label="Filter by method">
+      <button class="chip on" data-method="" type="button">All</button>
+      <button class="chip" data-method="GET" type="button">GET</button>
+      <button class="chip" data-method="POST" type="button">POST</button>
+    </div>
+  </div>
+
+  <p class="docs-count" id="docsCount" aria-live="polite"></p>
+  <div class="docs-list" id="docsList"></div>
+  <p class="docs-empty" id="docsEmpty" hidden>Nothing matches that search. Try a broader word, or <a href="/#contact">ask us</a>.</p>
+
+  <section class="docs-auth">
+    <h2>Authentication</h2>
+    <p>Every endpoint takes your key one of three ways. The header form is preferred because keys never land in logs or browser history.</p>
+    <pre class="snip-code"># preferred
+curl {{API_BASE}}/v1/utils/uuid \
+  -H "X-API-Key: lb_live_your_key"
+
+# also accepted
+curl "{{API_BASE}}/v1/utils/uuid?apikey=lb_live_your_key"
+curl {{API_BASE}}/v1/utils/uuid -H "Authorization: Bearer lb_live_your_key"</pre>
+    <p class="docs-note">Need a key? <a href="/#freekey">Claim a free test key</a> — 50 requests, no card required.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="fcol"><h4>Ntandomods</h4><p>APIs, bots and cloud hosting built in Zimbabwe, used everywhere.</p></div>
+    <div class="fcol"><h4>Product</h4><a href="/#apis">API</a><a href="/docs">Docs</a><a href="/status">Status</a><a href="/#pricing">Pricing</a></div>
+    <div class="fcol"><h4>Company</h4><a href="/#about">About</a><a href="/#changelog">Changelog</a><a href="/card">Contact card</a><a href="/#contact">Contact</a></div>
+  </div>
+  <div class="wrap legal">&copy; <span id="yr"></span> Ntandomods INC. All rights reserved.</div>
+</footer>
+
+<a class="totop" id="toTop" href="#" aria-label="Back to top" hidden>
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
+</a>
+
+<script>
+(function () {
+  "use strict";
+  var API = "{{API_BASE}}";
+  var all = [], shown = [], cat = "", method = "", q = "";
+
+  var $ = function (s) { return document.querySelector(s); };
+  var list = $("#docsList"), empty = $("#docsEmpty"), count = $("#docsCount");
+
+  // ---- theme (shared key with the home page) ----
+  try {
+    var saved = localStorage.getItem("ntm_theme");
+    if (saved) document.documentElement.setAttribute("data-theme", saved);
+    else if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.setAttribute("data-theme", "dark");
+  } catch (e) {}
+  $("#themeBtn").addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("ntm_theme", next); } catch (e) {}
+  });
+
+  $("#yr").textContent = new Date().getFullYear();
+
+  // ---- mobile menu ----
+  var menuBtn = $("#menuBtn"), nav = $("#nav");
+  menuBtn.addEventListener("click", function () {
+    var open = nav.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(open));
+  });
+
+  // ---- scroll progress + back to top ----
+  var prog = $("#progress"), toTop = $("#toTop");
+  addEventListener("scroll", function () {
+    var h = document.documentElement;
+    var pct = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+    prog.style.transform = "scaleX(" + pct + ")";
+    toTop.hidden = h.scrollTop < 600;
+  }, { passive: true });
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function example(e) {
+    var qs = (e.params || []).filter(function (p) { return p.in === "query" && p.required; })
+      .map(function (p) { return p.name + "=YOUR_" + p.name.toUpperCase(); }).join("&");
+    var url = API + e.path + (qs ? "?" + qs : "");
+    if (e.method === "POST") {
+      return 'curl -X POST "' + url + '" \\\n  -H "X-API-Key: $LADYBUG_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d \'{}\'';
+    }
+    return 'curl "' + url + '" \\\n  -H "X-API-Key: $LADYBUG_KEY"';
+  }
+
+  function row(e) {
+    var id = "ep-" + e.method.toLowerCase() + "-" + e.path.replace(/[^a-z0-9]+/gi, "-");
+    var params = (e.params || []).length
+      ? '<table class="ep-params"><thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th></tr></thead><tbody>' +
+        e.params.map(function (p) {
+          return "<tr><td><code>" + esc(p.name) + "</code>" + (p.desc ? '<span class="ep-pdesc">' + esc(p.desc) + "</span>" : "") + "</td><td>" + esc(p.in) +
+            "</td><td>" + esc(p.type) + (p.enum ? " (" + esc(p.enum.join("|")) + ")" : "") +
+            "</td><td>" + (p.required ? '<span class="req-yes">yes</span>' : "no") + "</td></tr>";
+        }).join("") + "</tbody></table>"
+      : '<p class="ep-noparams">No parameters.</p>';
+    return '<details class="ep" id="' + id + '">' +
+      '<summary class="ep-sum">' +
+        '<span class="m m-' + e.method.toLowerCase() + '">' + e.method + "</span>" +
+        '<code class="ep-path">' + esc(e.path) + "</code>" +
+        '<span class="ep-cat">' + esc(e.category) + "</span>" +
+      "</summary>" +
+      '<div class="ep-body">' +
+        (e.desc ? "<p>" + esc(e.desc) + "</p>" : "") +
+        params +
+        '<div class="ep-ex"><button class="copy-btn" type="button" data-copy="' + id + '">Copy cURL</button>' +
+        "<pre class=\"snip-code\">" + esc(example(e)) + "</pre></div>" +
+        '<a class="ep-try" href="/#apis">Try it in the playground →</a>' +
+      "</div></details>";
+  }
+
+  function render() {
+    var needle = q.trim().toLowerCase();
+    shown = all.filter(function (e) {
+      if (cat && e.category !== cat) return false;
+      if (method && e.method !== method) return false;
+      if (!needle) return true;
+      return (e.path + " " + e.summary + " " + e.desc + " " + e.category + " " +
+        (e.params || []).map(function (p) { return p.name; }).join(" ")).toLowerCase().indexOf(needle) > -1;
+    });
+    count.textContent = shown.length + " of " + all.length + " endpoints" + (cat ? " in " + cat : "");
+    empty.hidden = shown.length > 0;
+    // Cap the DOM: 228 <details> is fine, but re-rendering on every keystroke is not.
+    list.innerHTML = shown.slice(0, 400).map(row).join("");
+  }
+
+  $("#docsQ").addEventListener("input", function (e) { q = e.target.value; render(); });
+  $("#docsCat").addEventListener("change", function (e) { cat = e.target.value; render(); });
+  document.querySelectorAll(".chip").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".chip").forEach(function (x) { x.classList.remove("on"); });
+      b.classList.add("on");
+      method = b.dataset.method;
+      render();
+    });
+  });
+
+  // "/" focuses search, Escape clears it
+  addEventListener("keydown", function (e) {
+    if (e.key === "/" && document.activeElement !== $("#docsQ")) { e.preventDefault(); $("#docsQ").focus(); }
+    if (e.key === "Escape" && document.activeElement === $("#docsQ")) { $("#docsQ").value = ""; q = ""; render(); $("#docsQ").blur(); }
+  });
+
+  // copy buttons (delegated — rows are re-rendered)
+  list.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-copy]");
+    if (!b) return;
+    e.preventDefault();
+    var pre = b.parentElement.querySelector(".snip-code");
+    var text = pre ? pre.textContent : "";
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () {
+      b.textContent = "Copied";
+      setTimeout(function () { b.textContent = "Copy cURL"; }, 1400);
+    }).catch(function () { b.textContent = "Press Ctrl+C"; });
+  });
+
+  // open a specific endpoint when linked with #ep-get-v1-...
+  function deepLink() {
+    if (!location.hash) return;
+    var el = document.getElementById(location.hash.slice(1));
+    if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView({ block: "center" }); }
+  }
+
+  fetch("/api/endpoints").then(function (r) { return r.json(); }).then(function (d) {
+    all = d.endpoints || [];
+    $("#docsLede").textContent = "Every route on " + d.title + " — " + all.length +
+      " endpoints across " + (d.categories || []).length + " categories. Search it, filter it, copy a working cURL.";
+    var st = $("#docsStats");
+    st.hidden = false;
+    st.innerHTML = '<span><b>' + all.length + "</b> endpoints</span><span><b>" + (d.categories || []).length +
+      "</b> categories</span><span><b>" + (d.version || "v1") + "</b> version</span>";
+    var sel = $("#docsCat");
+    (d.categories || []).forEach(function (c) {
+      var o = document.createElement("option"); o.value = c; o.textContent = c; sel.appendChild(o);
+    });
+    $("#docsQ").placeholder = "Search " + all.length + " endpoints — try “transcript”, “qr”, “anime”";
+    render();
+    deepLink();
+  }).catch(function () {
+    $("#docsLede").textContent = "Could not load the catalogue. Try refreshing.";
+  });
+})();
+</script>
+</body>
+</html>

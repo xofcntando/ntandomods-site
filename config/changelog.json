@@ -2,6 +2,12 @@
   "entries": [
     {
       "date": "2026-11-26",
+      "tag": "Website",
+      "title": "Full API reference, live status page and free keys",
+      "body": "A new /docs page lists all 228 endpoints with search, category filters, parameter tables and copy-ready cURL. A new /status page shows API and cloud uptime with a live latency graph. The homepage now has a one-click free key generator, a request history in the playground, and keyboard shortcuts (? for the list, g d for docs, g s for status, t for theme). Changelog also has an RSS feed at /changelog.xml."
+    },
+    {
+      "date": "2026-11-26",
       "tag": "Platform",
       "title": "New home for Ladybug API and Ladybug Cloud",
       "body": "Both services moved to a new Render workspace. The API and the cloud panel are back online, and this site now talks to the new hosts."
