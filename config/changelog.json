@@ -1,0 +1,28 @@
+{
+  "entries": [
+    {
+      "date": "2026-11-26",
+      "tag": "Platform",
+      "title": "New home for Ladybug API and Ladybug Cloud",
+      "body": "Both services moved to a new Render workspace. The API and the cloud panel are back online, and this site now talks to the new hosts."
+    },
+    {
+      "date": "2026-11-26",
+      "tag": "Website",
+      "title": "Live playground, pricing and changelog",
+      "body": "The demo panel now covers seven endpoints, this page has a pricing table, a changelog, copy-ready code snippets, a command palette (Ctrl K), and a light and dark theme."
+    },
+    {
+      "date": "2026-11-10",
+      "tag": "Ladybug API",
+      "title": "Rate limits and free test keys",
+      "body": "Free test keys now report remaining requests in the X-RateLimit-Remaining header, so you can see your quota from the live panel."
+    },
+    {
+      "date": "2026-11-02",
+      "tag": "Ladybug Cloud",
+      "title": "Reseller dashboards",
+      "body": "You can set up and manage several client bots from one dashboard, with live logs and automatic restarts for each one."
+    }
+  ]
+}

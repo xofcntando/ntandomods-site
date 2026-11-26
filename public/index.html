@@ -25,9 +25,10 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Ntandomods INC","url":"https://ntandomods.mywire.org/","logo":"https://ntandomods.mywire.org/icon-512.png","description":"Ntandomods INC runs Ladybug API and Ladybug Cloud and builds custom modifications.","sameAs":["{{API_BASE}}/","{{CLOUD_URL}}"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=4">
+<link rel="stylesheet" href="/styles.css?v=5">
 </head>
 <body>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#home" aria-label="Ntandomods INC home"><img src="ntandomods-logo.svg" alt="Ntandomods INC"></a>
@@ -36,10 +37,19 @@
       <a href="#about">About</a>
       <a href="#apis">Ladybug API</a>
       <a href="#cloud">Ladybug Cloud</a>
+      <a href="#pricing">Pricing</a>
       <a href="#mods">Modifications</a>
       <a href="#join">Join</a>
       <a href="#domains">Domains</a>
+      <a href="#changelog">Changelog</a>
       <a href="#contact">Contact</a>
+      <button class="icon-btn" id="paletteBtn" type="button" aria-label="Search this site" title="Search (Ctrl K)">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch theme" title="Switch light or dark theme">
+        <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></g></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" fill="currentColor"/></svg>
+      </button>
       <a class="btn solid sm" href="{{API_BASE}}/pricing">Get an API key</a>
     </nav>
   </div>
@@ -65,6 +75,10 @@
         <button role="tab" aria-selected="true" data-ep="currency">Currency</button>
         <button role="tab" aria-selected="false" data-ep="dns">DNS lookup</button>
         <button role="tab" aria-selected="false" data-ep="qr">QR code</button>
+        <button role="tab" aria-selected="false" data-ep="hash">Hash</button>
+        <button role="tab" aria-selected="false" data-ep="slug">Slug</button>
+        <button role="tab" aria-selected="false" data-ep="uuid">UUID</button>
+        <button role="tab" aria-selected="false" data-ep="email">Email check</button>
       </div>
       <form class="try" id="try"><div id="fields"></div></form>
       <pre class="req" id="req" tabindex="0"></pre>
@@ -117,6 +131,18 @@
       <div class="api-row"><h3>Business tools</h3><p>Invoices, VAT checks, currency, e-mail validation and other jobs a small business repeats every week.</p><code>/v1/business</code></div>
       <div class="api-row"><h3>Dev tools and utilities</h3><p>QR codes, hashes, slugs, UUIDs, DNS lookups and scraping, ready to drop into your code.</p><code>/v1/qr</code></div>
       <div class="api-row"><h3>Music, YouTube and anime</h3><p>Music metadata, YouTube search and transcripts, and a full anime database.</p><code>/v1/anime</code></div>
+      <div class="snippets" aria-label="Code examples">
+        <div class="snip-head">
+          <div class="snip-tabs" role="tablist" aria-label="Language">
+            <button role="tab" aria-selected="true" data-lang="curl">cURL</button>
+            <button role="tab" aria-selected="false" data-lang="js">JavaScript</button>
+            <button role="tab" aria-selected="false" data-lang="python">Python</button>
+          </div>
+          <button class="copy-btn" id="copySnip" type="button">Copy</button>
+        </div>
+        <pre class="snip-code" id="snipCode" tabindex="0"></pre>
+        <p class="snip-note">Replace <code>YOUR_KEY</code> with a key from the pricing page. The live panel above already has a free test key.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -134,6 +160,63 @@
       <div><dt>$3 a month</dt><dd>Unlimited, no coins needed</dd></div>
       <div><dt>42+ commands</dt><dd>Admin tools, downloaders, AI and stickers</dd></div>
     </dl>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="head">
+      <h2>Simple pricing</h2>
+      <p>Start free, then pay only for what you use. Everything is priced in US dollars or ZiG, and there is a free way to try each product first.</p>
+    </div>
+    <div class="plans">
+      <article class="plan">
+        <p class="ptag">Ladybug API</p>
+        <p class="pamt">Free</p>
+        <p class="psub">50 test requests, no signup</p>
+        <ul>
+          <li>All 187 tools, one key</li>
+          <li>Free test key from the panel above</li>
+          <li>JSON responses, rate limit headers</li>
+        </ul>
+        <a class="btn sm" href="{{API_BASE}}/pricing">Get a test key</a>
+      </article>
+      <article class="plan featured">
+        <p class="ptag">Ladybug Cloud</p>
+        <p class="pamt">$3<span>/month</span></p>
+        <p class="psub">Unlimited bot hosting, no coins</p>
+        <ul>
+          <li>7 day free trial, no card</li>
+          <li>24/7 uptime with auto restart</li>
+          <li>Live logs and 42+ bot commands</li>
+          <li>Or run one bot free on 20 coins a day</li>
+        </ul>
+        <a class="btn solid sm" href="{{CLOUD_URL}}">Start free trial</a>
+      </article>
+      <article class="plan">
+        <p class="ptag">Developer membership</p>
+        <p class="pamt">$10</p>
+        <p class="psub">Join the team behind the tools</p>
+        <ul>
+          <li>Build alongside Ntandomods</li>
+          <li>Work with the API and Cloud</li>
+          <li>Open to developers</li>
+        </ul>
+        <a class="btn sm" href="#contact" data-topic="Join Ntandomods as a developer">Request to join</a>
+      </article>
+      <article class="plan">
+        <p class="ptag">Custom modification</p>
+        <p class="pamt">Quote</p>
+        <p class="psub">Scoped before any work starts</p>
+        <ul>
+          <li>Apps, games, sites, bots and tools</li>
+          <li>Tested and handed over with notes</li>
+          <li>Support if something breaks later</li>
+        </ul>
+        <a class="btn sm" href="#contact" data-topic="Custom modification">Ask for a quote</a>
+      </article>
+    </div>
+    <p class="pnote">Domains and DNS are quoted per name. Need something unusual? <a href="#contact">Tell us what you need</a>.</p>
   </div>
 </section>
 
@@ -218,10 +301,28 @@
   </div>
 </section>
 
+<section class="changelog" id="changelog">
+  <div class="wrap">
+    <div class="head">
+      <h2>What's new</h2>
+      <p>Product changes across Ladybug API, Ladybug Cloud and this site. Updated as we ship.</p>
+    </div>
+    <ol class="timeline" id="timeline"><li class="tl-empty">Loading recent changes...</li></ol>
+  </div>
+</section>
+
 <section class="faq" id="faq">
   <div class="wrap">
     <div class="head"><h2>Questions we hear a lot</h2><p>Cannot find your answer? Message us from your Ladybug dashboard and we reply.</p></div>
-    <div class="faqlist">
+    <div class="faq-tools">
+      <label class="faq-search">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="search" id="faqFilter" placeholder="Search the questions" aria-label="Search frequently asked questions" autocomplete="off">
+      </label>
+      <button class="btn sm" id="faqToggle" type="button">Expand all</button>
+    </div>
+    <p class="faq-empty" id="faqEmpty" hidden>No question matches that. Try a different word, or <a href="#contact">message us</a>.</p>
+    <div class="faqlist" id="faqList">
       <details><summary>Do I need to pay to try Ladybug API?</summary><p>No. You get a free test key with 50 requests, no signup. The live panel at the top of this page uses the same key.</p></details>
       <details><summary>How does Ladybug Cloud pricing work?</summary><p>There is a free 7 day trial with no card. After that you can run one bot for 24 hours on 20 free coins a day, or go unlimited for $3 a month with no coins needed.</p></details>
       <details><summary>What is Ladybug Mini?</summary><p>It is our ready-made WhatsApp bot with 42+ commands for group admin, downloads, AI and stickers. Ladybug Cloud keeps it online.</p></details>
@@ -277,20 +378,49 @@
   <div class="wrap legal">&copy; <span id="yr"></span> Ntandomods INC. All rights reserved.</div>
 </footer>
 
+<div class="palette" id="palette" hidden>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-label="Search this site">
+    <div class="palette-input">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="text" id="paletteInput" placeholder="Jump to a section, tool or question" aria-label="Search" autocomplete="off">
+      <kbd>Esc</kbd>
+    </div>
+    <ul class="palette-list" id="paletteList" role="listbox" aria-label="Results"></ul>
+    <p class="palette-foot"><kbd>&uarr;</kbd><kbd>&darr;</kbd> to move &middot; <kbd>Enter</kbd> to open &middot; <kbd>Ctrl</kbd> <kbd>K</kbd> any time</p>
+  </div>
+</div>
+
+<a class="totop" id="toTop" href="#home" aria-label="Back to top" hidden>
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>
+
+<a class="wafloat" id="waFloat" hidden aria-label="Message us on WhatsApp">
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.5-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 2 .8 2.4.7 2.9.6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1 .1-1.1l-.4-.2Z"/></svg>
+</a>
+
 <script>
 const API="/api/ladybug";
 const EP={
  currency:{path:"/v1/utils/currency",fields:[["amount","Amount","100"],["from","From","USD"],["to","To","ZAR"]]},
  dns:{path:"/v1/utils/dns",fields:[["domain","Domain","ntandomods.mywire.org"]]},
- qr:{path:"/v1/qr",fields:[["data","Text or link","https://ntandomods.mywire.org"]],img:true}
+ qr:{path:"/v1/qr",fields:[["data","Text or link","https://ntandomods.mywire.org"]],img:true},
+ hash:{path:"/v1/utils/hash",method:"POST",body:v=>({text:v.text}),fields:[["text","Text","hello world"]]},
+ slug:{path:"/v1/utils/slug",method:"POST",body:v=>({text:v.text}),fields:[["text","Text","Ntandomods INC"]]},
+ uuid:{path:"/v1/utils/uuid",fields:[]},
+ email:{path:"/v1/utils/email-validate",fields:[["email","Email","hello@ntandomods.com"]]}
 };
 const $=id=>document.getElementById(id);
 const req=$("req"),res=$("res"),send=$("send"),fields=$("fields"),qrimg=$("qrimg"),quota=$("quota");
 let cur="currency";
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 function vals(){const o={};fields.querySelectorAll("input").forEach(i=>o[i.name]=i.value.trim());return o}
-function url(){const e=EP[cur];return API+e.path+"?"+new URLSearchParams(vals())}
-function showReq(){req.innerHTML=`<span class="m">GET</span> <span class="u">${esc(url().replace(API,""))}</span>\n<span class="h">X-API-Key:</span> YOUR_KEY`}
+function url(){const e=EP[cur];if(e.method==="POST")return API+e.path;const q=new URLSearchParams(vals()).toString();return API+e.path+(q?"?"+q:"")}
+function showReq(){
+  const e=EP[cur],m=e.method||"GET";
+  let out=`<span class="m">${m}</span> <span class="u">${esc(url().replace(API,""))}</span>\n<span class="h">X-API-Key:</span> YOUR_KEY`;
+  if(e.body)out+=`\n<span class="h">Content-Type:</span> application/json\n\n<span class="s">${esc(JSON.stringify(e.body(vals())))}</span>`;
+  req.innerHTML=out;
+}
 function build(){
   const e=EP[cur];
   fields.innerHTML=e.fields.map(([n,l,v])=>`<label>${l}<input name="${n}" value="${v}" autocomplete="off"></label>`).join("");
@@ -315,7 +445,9 @@ send.addEventListener("click",async()=>{
   const t0=performance.now();
   try{
     const key=await getKey();
-    const r=await fetch(url(),{headers:{"X-API-Key":key}});
+    const e=EP[cur],opt={headers:{"X-API-Key":key}};
+    if(e.method==="POST"){opt.method="POST";opt.headers["Content-Type"]="application/json";opt.body=JSON.stringify(e.body(vals()))}
+    const r=await fetch(url(),opt);
     const ms=Math.round(performance.now()-t0);
     const left=r.headers.get("X-RateLimit-Remaining");
     quota.textContent=left?`Live call. ${left} free test requests left.`:"Live call.";
@@ -365,7 +497,9 @@ fetch("/api/card").then(r=>r.json()).then(c=>{
   n.addEventListener("click",e=>{if(e.target.closest("a")){n.classList.remove("open");b.setAttribute("aria-expanded","false")}});
   fetch("/api/status").then(r=>r.json()).then(d=>{
     const s=document.getElementById("status");if(d.api===null||d.api===undefined)return;
-    s.hidden=false;s.className="status "+(d.api?"up":"down");s.querySelector("span").textContent=d.api?"Ladybug API is up":"Ladybug API is having trouble";
+    s.hidden=false;s.className="status "+(d.api?"up":"down");
+    const ms=(d.latencyMs!==null&&d.latencyMs!==undefined)?` (${d.latencyMs} ms)`:"";
+    s.querySelector("span").textContent=d.api?`Ladybug API is up${ms}`:"Ladybug API is having trouble";
   }).catch(()=>{});
   const cp=document.getElementById("copyLink");
   cp.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.origin);cp.textContent="Link copied"}catch{cp.textContent=location.origin}setTimeout(()=>cp.textContent="Copy site link",2000)});
@@ -380,6 +514,139 @@ fetch("/api/card").then(r=>r.json()).then(c=>{
   const links=[...n.querySelectorAll('a[href^="#"]')],map=new Map(links.map(a=>[a.getAttribute("href").slice(1),a]));
   if("IntersectionObserver" in window){const so=new IntersectionObserver(es=>es.forEach(e=>{const a=map.get(e.target.id);if(a&&e.isIntersecting){links.forEach(x=>x.classList.remove("active"));a.classList.add("active")}}),{rootMargin:"-45% 0px -50% 0px"});
     map.forEach((a,id)=>{const sec=document.getElementById(id);if(sec)so.observe(sec)})}
+})();
+
+/* ---------- copy-ready code snippets ---------- */
+(()=>{
+  const box=document.getElementById("snipCode"),copy=document.getElementById("copySnip");
+  if(!box||!copy)return;
+  const base="{{API_BASE}}";
+  const SNIP={
+    curl:`curl -s "${base}/v1/utils/currency?amount=100&from=USD&to=ZAR" \\\n  -H "X-API-Key: YOUR_KEY"`,
+    js:`const res = await fetch("${base}/v1/utils/currency?amount=100&from=USD&to=ZAR", {\n  headers: { "X-API-Key": "YOUR_KEY" }\n});\nif (!res.ok) throw new Error("HTTP " + res.status);\nconst data = await res.json();\nconsole.log(data);`,
+    python:`import requests\n\nr = requests.get(\n    "${base}/v1/utils/currency",\n    params={"amount": 100, "from": "USD", "to": "ZAR"},\n    headers={"X-API-Key": "YOUR_KEY"},\n    timeout=30,\n)\nr.raise_for_status()\nprint(r.json())`
+  };
+  let lang="curl";
+  const paint=()=>{box.textContent=SNIP[lang]};
+  document.querySelectorAll(".snip-tabs button").forEach(b=>b.addEventListener("click",()=>{
+    document.querySelectorAll(".snip-tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
+    lang=b.dataset.lang;paint();
+  }));
+  copy.addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText(SNIP[lang]);copy.textContent="Copied"}catch{copy.textContent="Select and copy"}
+    setTimeout(()=>copy.textContent="Copy",1800);
+  });
+  paint();
+})();
+
+/* ---------- changelog timeline ---------- */
+(()=>{
+  const ol=document.getElementById("timeline");if(!ol)return;
+  const e2=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const fmt=d=>{const t=new Date(d+"T00:00:00");return isNaN(t)?d:t.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})};
+  fetch("/api/changelog").then(r=>r.json()).then(d=>{
+    const es=(d&&d.entries)||[];
+    if(!es.length){ol.innerHTML='<li class="tl-empty">No changes posted yet.</li>';return}
+    ol.innerHTML=es.map(e=>`<li><div class="tl-when"><time datetime="${e2(e.date)}">${fmt(e.date)}</time><span class="tl-tag">${e2(e.tag)}</span></div><div class="tl-body"><h3>${e2(e.title)}</h3><p>${e2(e.body)}</p></div></li>`).join("");
+  }).catch(()=>{ol.innerHTML='<li class="tl-empty">Could not load changes right now.</li>'});
+})();
+
+/* ---------- FAQ search and expand ---------- */
+(()=>{
+  const list=document.getElementById("faqList");if(!list)return;
+  const items=[...list.querySelectorAll("details")];
+  const input=document.getElementById("faqFilter"),empty=document.getElementById("faqEmpty"),toggle=document.getElementById("faqToggle");
+  input.addEventListener("input",()=>{
+    const q=input.value.toLowerCase().trim();let shown=0;
+    items.forEach(d=>{const hit=!q||d.textContent.toLowerCase().includes(q);d.hidden=!hit;if(hit)shown++});
+    empty.hidden=shown>0;
+  });
+  toggle.addEventListener("click",()=>{
+    const anyClosed=items.some(d=>!d.open);
+    items.forEach(d=>{if(!d.hidden)d.open=anyClosed});
+    toggle.textContent=anyClosed?"Collapse all":"Expand all";
+  });
+})();
+
+/* ---------- command palette ---------- */
+(()=>{
+  const pal=document.getElementById("palette"),inp=document.getElementById("paletteInput"),list=document.getElementById("paletteList");
+  if(!pal)return;
+  let idx=[],hits=[],active=0;
+  const e2=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  function build(){
+    idx=[];
+    document.querySelectorAll("main section[id]").forEach(s=>{
+      const h=s.querySelector("h1,h2");if(h)idx.push({t:h.textContent.trim(),k:"Section",href:"#"+s.id});
+    });
+    document.querySelectorAll("#faqList details").forEach(d=>{
+      const q=d.querySelector("summary").textContent.trim();
+      idx.push({t:q,k:"Question",href:"#faq",el:d});
+    });
+    Object.keys(EP).forEach(k=>idx.push({t:EP[k].path,k:"API endpoint",href:"#apis"}));
+    idx.push({t:"Get an API key",k:"Action",href:"{{API_BASE}}/pricing"});
+    idx.push({t:"Start a bot trial",k:"Action",href:"{{CLOUD_URL}}"});
+  }
+  function paint(){
+    list.innerHTML=hits.length?hits.map((h,i)=>`<li role="option" data-i="${i}" aria-selected="${i===active}"><span class="pl-t">${e2(h.t)}</span><span class="pl-k">${h.k}</span></li>`).join(""):'<li class="pl-none">Nothing matches that.</li>';
+  }
+  function search(){
+    const q=inp.value.toLowerCase().trim();
+    hits=idx.filter(i=>!q||i.t.toLowerCase().includes(q)||i.k.toLowerCase().includes(q)).slice(0,9);
+    active=0;paint();
+  }
+  function open(){pal.hidden=false;document.body.style.overflow="hidden";inp.value="";build();search();setTimeout(()=>inp.focus(),20)}
+  function close(){pal.hidden=true;document.body.style.overflow=""}
+  function go(h){
+    if(!h)return;close();
+    if(h.el){h.el.hidden=false;h.el.open=true;h.el.scrollIntoView({block:"center",behavior:"smooth"});return}
+    if(h.href.charAt(0)==="#"){const t=document.querySelector(h.href);if(t){t.scrollIntoView({behavior:"smooth"});history.replaceState(null,"",h.href)}return}
+    location.href=h.href;
+  }
+  document.getElementById("paletteBtn").addEventListener("click",open);
+  inp.addEventListener("input",search);
+  pal.addEventListener("click",e=>{if(e.target===pal)close()});
+  list.addEventListener("click",e=>{const li=e.target.closest("li[data-i]");if(li)go(hits[+li.dataset.i])});
+  addEventListener("keydown",e=>{
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();pal.hidden?open():close();return}
+    if(pal.hidden)return;
+    if(e.key==="Escape"){close()}
+    else if(e.key==="ArrowDown"){e.preventDefault();active=Math.min(hits.length-1,active+1);paint()}
+    else if(e.key==="ArrowUp"){e.preventDefault();active=Math.max(0,active-1);paint()}
+    else if(e.key==="Enter"){e.preventDefault();go(hits[active])}
+  });
+})();
+
+/* ---------- theme toggle ---------- */
+(()=>{
+  const btn=document.getElementById("themeBtn");if(!btn)return;
+  const sys=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";
+  const apply=t=>{
+    document.documentElement.dataset.theme=t;
+    btn.setAttribute("aria-label",t==="dark"?"Switch to light theme":"Switch to dark theme");
+    const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dark"?"#0B0F26":"#0E1330";
+  };
+  apply(localStorage.getItem("ntm_theme")||sys);
+  btn.addEventListener("click",()=>{
+    const next=document.documentElement.dataset.theme==="dark"?"light":"dark";
+    localStorage.setItem("ntm_theme",next);apply(next);
+  });
+})();
+
+/* ---------- scroll progress, back to top, WhatsApp float ---------- */
+(()=>{
+  const bar=document.getElementById("progress"),top=document.getElementById("toTop");
+  const onScroll=()=>{
+    const h=document.documentElement;
+    const max=h.scrollHeight-h.clientHeight;
+    bar.style.transform="scaleX("+(max>0?Math.min(1,h.scrollTop/max):0)+")";
+    top.hidden=h.scrollTop<600;
+  };
+  addEventListener("scroll",onScroll,{passive:true});onScroll();
+  const wa=document.getElementById("waFloat");
+  fetch("/api/card").then(r=>r.json()).then(c=>{
+    if(c.whatsapp){wa.href="https://wa.me/"+String(c.whatsapp).replace(/\D/g,"");wa.hidden=false;wa.title="Message Ntandomods on WhatsApp"}
+  }).catch(()=>{});
 })();
 </script>
 </body>

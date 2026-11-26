@@ -62,7 +62,12 @@ async function proxy(req, res, url) {
   try {
     const headers = {};
     if (req.headers["x-api-key"]) headers["X-API-Key"] = req.headers["x-api-key"];
-    const r = await fetch(API_BASE + sub + url.search, { method: req.method === "POST" ? "POST" : "GET", headers, signal: AbortSignal.timeout(30000) });
+    let body;
+    if (req.method === "POST") {
+      try { body = await readBody(req, 200000); } catch { return json(res, 413, { error: "Request body too large" }); }
+      if (body) headers["Content-Type"] = req.headers["content-type"] || "application/json";
+    }
+    const r = await fetch(API_BASE + sub + url.search, { method: req.method === "POST" ? "POST" : "GET", headers, body, signal: AbortSignal.timeout(30000) });
     const out = { "Content-Type": r.headers.get("content-type") || "application/octet-stream", "Cache-Control": "no-store" };
     for (const h of ["x-ratelimit-limit", "x-ratelimit-remaining", "x-ratelimit-reset", "retry-after"]) if (r.headers.get(h)) out[h] = r.headers.get(h);
     send(res, r.status, Buffer.from(await r.arrayBuffer()), out);
@@ -133,14 +138,25 @@ function vcard() {
 }
 
 // ---- API status (cached 60s) for the footer badge ----
-let statusCache = { at: 0, up: null };
+let statusCache = { at: 0, up: null, ms: null };
 async function apiStatus() {
   if (Date.now() - statusCache.at < 60e3) return statusCache;
+  const t0 = Date.now();
   try {
     const r = await fetch(API_BASE + "/health", { signal: AbortSignal.timeout(8000) });
-    statusCache = { at: Date.now(), up: r.ok };
-  } catch { statusCache = { at: Date.now(), up: false }; }
+    statusCache = { at: Date.now(), up: r.ok, ms: Date.now() - t0 };
+  } catch { statusCache = { at: Date.now(), up: false, ms: null }; }
   return statusCache;
+}
+
+// ---- changelog (config/changelog.json, cached) ----
+let logCache = { at: 0, data: null };
+function changelog() {
+  if (Date.now() - logCache.at < 60e3 && logCache.data) return logCache.data;
+  let data = { entries: [] };
+  try { data = JSON.parse(fs.readFileSync(path.join(__dirname, "config", "changelog.json"), "utf8")); } catch {}
+  logCache = { at: Date.now(), data };
+  return data;
 }
 
 // ---- static files ----
@@ -178,10 +194,11 @@ const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, "http://x");
     if (url.pathname === "/healthz") return json(res, 200, { ok: true });
-    if (url.pathname === "/api/config") return json(res, 200, { contact: contactEnabled, apiBase: API_BASE });
+    if (url.pathname === "/api/config") return json(res, 200, { contact: contactEnabled, apiBase: API_BASE, cloudUrl: CLOUD_URL });
+    if (url.pathname === "/api/changelog") return json(res, 200, changelog());
     if (url.pathname === "/api/card") return json(res, 200, cardData());
     if (url.pathname === "/card.vcf" || url.pathname === "/ntandomods.vcf") return send(res, 200, vcard(), { "Content-Type": "text/vcard; charset=utf-8", "Content-Disposition": 'attachment; filename="ntandomods.vcf"', "Cache-Control": "no-cache" });
-    if (url.pathname === "/api/status") { const st = await apiStatus(); return json(res, 200, { api: st.up, checked: new Date(st.at).toISOString() }); }
+    if (url.pathname === "/api/status") { const st = await apiStatus(); return json(res, 200, { api: st.up, latencyMs: st.ms, checked: new Date(st.at).toISOString() }); }
     if (url.pathname === "/api/contact" && req.method === "POST") return await contact(req, res);
     if (url.pathname.startsWith("/api/ladybug")) return await proxy(req, res, url);
     if (req.method !== "GET" && req.method !== "HEAD") return json(res, 405, { error: "Method not allowed" });

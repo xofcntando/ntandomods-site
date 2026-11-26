@@ -9,9 +9,9 @@ services:
     autoDeploy: true
     envVars:
       - key: API_BASE
-        value: https://ladybug-api-e8q8.onrender.com
+        value: https://ladybug-api-3omo.onrender.com
       - key: CLOUD_URL
-        value: https://ladybugcloud.xubi.org/
+        value: https://ladybug-cloud-q8w8.onrender.com
       - key: CONTACT_TO
         sync: false
       - key: RESEND_API_KEY
